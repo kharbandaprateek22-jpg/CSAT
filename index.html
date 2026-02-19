@@ -2,117 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>CSAT Survey</title>
+<title>CSAT Improvement Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body {
   margin: 0;
-  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #1f4037, #99f2c8);
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
-  font-family: Arial, sans-serif;
-  color: white;
+  height: 100vh;
+  color: #fff;
 }
 
 .container {
+  background: rgba(0,0,0,0.2);
+  padding: 30px;
+  border-radius: 15px;
+  width: 700px;
   text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
 
 h1 {
   margin-bottom: 10px;
 }
 
-.score {
-  font-size: 2rem;
-  font-weight: bold;
+.scores {
   margin-bottom: 20px;
+  font-size: 1.2rem;
 }
 
-.rocket-container {
+.graph-container {
   position: relative;
-  width: 120px;
-  height: 350px;
-  margin: auto;
-  border-left: 3px dashed rgba(255,255,255,0.3);
-  border-right: 3px dashed rgba(255,255,255,0.3);
+  height: 250px;
+  margin: 40px 0;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
 }
 
-.scale {
+.y-labels {
   position: absolute;
-  left: -40px;
+  left: -35px;
   top: 0;
   height: 100%;
   display: flex;
   flex-direction: column-reverse;
   justify-content: space-between;
+  font-size: 14px;
 }
 
-.scale span {
-  font-size: 14px;
+.line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+}
+
+.point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: yellow;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
 }
 
 .rocket {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 40px;
-  transition: bottom 2s ease-in-out;
-}
-
-button {
-  margin-top: 25px;
-  padding: 10px 25px;
-  border: none;
-  border-radius: 25px;
-  background: #ff9800;
-  color: white;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  background: #ffc107;
-  transform: scale(1.1);
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-  <h1>Customer Satisfaction Score</h1>
-  <div class="score">CSAT: <span id="csatValue">4.1</span> / 5</div>
-
-  <div class="rocket-container">
-    <div class="scale">
-      <span>5</span>
-      <span>4</span>
-      <span>3</span>
-      <span>2</span>
-      <span>1</span>
-    </div>
-    <div class="rocket" id="rocket">🚀</div>
-  </div>
-
-  <button onclick="launchRocket()">Launch 🚀</button>
-</div>
-
-<script>
-const csatScore = 4.1;
-const maxScore = 5;
-const rocket = document.getElementById("rocket");
-const containerHeight = 350;
-
-function launchRocket() {
-  let percentage = csatScore / maxScore;
-  let position = percentage * containerHeight;
-  rocket.style.bottom = position + "px";
-}
-</script>
-
-</body>
-</html>
+  font-size: 30px;
+  transform: translate(-50%, 50%);
+  transition:
